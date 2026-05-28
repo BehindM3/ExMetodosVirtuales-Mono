@@ -22,15 +22,22 @@ namespace Figuras
 
         }
 
+        private Random random = new Random();
+
         private void button1_Click(object sender, EventArgs e)
         {
             Graphics gr = pictureBox1.CreateGraphics();
 
-            Color[] colores = { Color.Red, Color.Blue, Color.Green };
-
             for (int i = 0; i < figuras.Length; i++)
             {
-                Pen pen = new Pen(colores[i]);
+                Color color = Color.FromArgb(
+                    random.Next(256), 
+                    random.Next(256), 
+                    random.Next(256)
+                );
+                
+                Pen pen = new Pen(color);
+
                 figuras[i].Dibujar(pen, gr, i * 100, 50);
             }
         }
