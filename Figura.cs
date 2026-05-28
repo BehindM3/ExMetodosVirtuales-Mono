@@ -46,7 +46,6 @@ namespace Figuras
         }
     }
 
-
     public class Circulo : Figura
     {
         private int radio;
@@ -62,4 +61,6 @@ namespace Figuras
             graphics.DrawEllipse(pen,x,y, radio, radio);
         }
     }
+
 }
+
