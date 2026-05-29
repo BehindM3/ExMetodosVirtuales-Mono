@@ -62,5 +62,56 @@ namespace Figuras
         }
     }
 
+    public class TrianguloIsosceles : Figura
+    {
+        private int baseTriangulo;
+        private int altura;
+        
+        // Constructor
+        public TrianguloIsosceles(int baseTriangulo, int altura)
+        {
+            this.baseTriangulo = baseTriangulo;
+            this.altura = altura;
+        }
+    
+        public override void Dibujar(Pen pen, Graphics gr, int x, int y)
+        {
+            Point[] puntos = 
+            {
+                new Point(x + baseTriangulo / 2, y),
+                new Point(x, y + altura),
+                new Point(x + baseTriangulo, y + altura)
+            };
+
+            gr.DrawPolygon(pen, puntos);
+        }
+
+    }
+
+    public class TrianguloEquilatero : Figura
+    {
+        private int lado;
+
+        // Constructor
+        public TrianguloEquilatero(int lado)
+        {
+            this.lado = lado;
+        }
+
+       public override void Dibujar(Pen pen, Graphics graphics, int x, int y)
+        {
+            double altura = (Math.Sqrt(3) / 2) * lado;
+
+            Point[] points = new Point[3]
+            { 
+                new Point(x + lado / 2, y),
+                new Point(x, y + (int)altura),
+                new Point(x + lado, y + (int)altura)
+            };
+
+            graphics.DrawPolygon(pen, points);
+        }
+    }
+
 }
 

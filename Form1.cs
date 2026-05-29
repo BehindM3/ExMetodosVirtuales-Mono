@@ -13,11 +13,13 @@ namespace Figuras
         public Form1()
         {
             InitializeComponent();
-            figuras = new Figura[3] 
+            figuras = new Figura[5] 
             {
-                new Circulo(30),
-                new Rectangulo(55,70),
-                new Cuadrado(90),
+                new Circulo(25),
+                new Rectangulo(40, 55),
+                new Cuadrado(65),
+                new TrianguloIsosceles(70, 80),
+                new TrianguloEquilatero(75),
             };
 
         }
@@ -51,13 +53,15 @@ namespace Figuras
         {
             Graphics gr = pictureBox1.CreateGraphics();
 
+            gr.Clear(pictureBox1.BackColor);
+
             for (int i = 0; i < figuras.Length; i++)
             {
                 Color color = GenerarColorConContraste();
 
                 Pen pen = new Pen(color);
 
-                figuras[i].Dibujar(pen, gr, 30 + i * 130, 50);
+                figuras[i].Dibujar(pen, gr, 20 + i * 105, 40);
             }
         }
     }
